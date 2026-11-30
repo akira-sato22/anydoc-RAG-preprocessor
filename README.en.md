@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/akira-sato22/anydoc-RAG-preprocessor/actions/workflows/ci.yml/badge.svg)](https://github.com/akira-sato22/anydoc-RAG-preprocessor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/)
 [![IaC: AWS SAM](https://img.shields.io/badge/IaC-AWS%20SAM-FF9900.svg)](https://aws.amazon.com/serverless/sam/)
 
 **Drop a file into S3, get clean Markdown out.** A serverless pipeline that handles the document-preprocessing stage of a RAG system.
@@ -81,7 +81,7 @@ Extension matching is **case-insensitive** — `REPORT.PDF` is treated as patter
 - [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
 - [Docker](https://www.docker.com/) (required to build the Lambda container image)
 - AWS CLI with configured credentials
-- Python 3.12+ (only to run the tests)
+- Python 3.13+ (only to run the tests)
 
 ### 1. Create an ECR repository
 
@@ -160,7 +160,7 @@ A `.metadata.json` sidecar sits next to each converted Markdown file. Use it dow
   "source_key": "documents/document.pdf",
   "source_uri": "s3://anydoc-rag-preprocessor-input/documents/document.pdf",
   "converted_at": "2026-08-15T10:30:00Z",
-  "anydoc_version": "0.1.9",
+  "anydoc_version": "0.2.5",
   "file_size_bytes": 1048576,
   "conversion_duration_ms": 2500
 }
@@ -285,7 +285,7 @@ Stated plainly:
 
 - **Lambda's `/tmp` is 512 MB.** Very large files (hundreds of MB of PDF) will fail.
 - **The timeout is 5 minutes.** Long PDFs can hit it.
-- **No OCR.** Scanned, image-only PDFs yield no text. Pair this with Amazon Textract if that's your corpus.
+- **No OCR.** Since anydoc 0.2.4, a PDF with scanned pages fails with `NeedsOcrError` instead of silently dropping those pages, and lands in `HandleUnsupported` (`status: failed`). Pair this with Amazon Textract if that's your corpus (anydoc's `ocr="hosted"` sends documents to an external API, so this pipeline does not use it).
 - **Encrypted or corrupt files fail conversion.** After 3 retries they're caught by `HandleUnsupported` and recorded in CloudWatch Logs.
 - **Conversion quality depends on anydoc.** Complex tables and multi-column layouts may not translate cleanly to Markdown.
 - **No alerting.** Add a CloudWatch Logs metric filter plus SNS if you need to be told about failures.

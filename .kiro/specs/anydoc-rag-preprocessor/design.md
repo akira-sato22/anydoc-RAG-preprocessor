@@ -239,7 +239,7 @@ def generate_metadata(
           - "source_key": source_key と同一
           - "source_uri": "s3://{source_bucket}/{source_key}" 形式
           - "converted_at": ISO 8601 UTC形式の文字列
-          - "anydoc_version": "0.1.9"
+          - "anydoc_version": "0.2.5"
           - "file_size_bytes": file_size_bytes と同一
           - "conversion_duration_ms": conversion_duration_ms と同一
 
@@ -262,7 +262,7 @@ class DocumentMetadata:
     source_key: str
     source_uri: str          # "s3://{bucket}/{key}" 形式
     converted_at: str        # ISO 8601 UTC ("2026-08-14T12:34:56Z")
-    anydoc_version: str      # "0.1.9" 固定
+    anydoc_version: str      # ピン留めバージョン（現在 "0.2.5"）
     file_size_bytes: int     # 元ファイルのサイズ
     conversion_duration_ms: int  # 変換所要時間(ms)、コピーの場合は0
 ```
@@ -408,7 +408,7 @@ STATE_MACHINE_DEFINITION = {
 
 | パッケージ | バージョン | 用途 |
 |---|---|---|
-| firecrawl-anydoc | 0.1.9 | ドキュメントからMarkdownへの変換 |
+| firecrawl-anydoc | 0.2.5 | ドキュメントからMarkdownへの変換 |
 | boto3 | Lambda Runtime提供 | AWS SDK (S3操作) |
 | AWS SAM CLI | 最新 | IaCデプロイツール |
 

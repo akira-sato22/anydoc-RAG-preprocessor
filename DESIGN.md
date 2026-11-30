@@ -48,7 +48,7 @@ S3に配置された各種オフィス文書・PDF等を [firecrawl/anydoc](http
 | Lambda実装言語 | Python（`pip install firecrawl-anydoc`） |
 | S3バケット構成 | 入力用・出力用の2バケット構成 |
 | ファイル分類と処理方針 | 3パターン分岐（後述3.2参照）: ①AnyDoc対応拡張子→変換、②テキスト系(.txt/.md)→そのままコピー＋メタデータ生成、③それ以外→スキップ（何もしない） |
-| AnyDocバージョン | `firecrawl-anydoc==0.1.9`（PyPI最新安定版をピン留め） |
+| AnyDocバージョン | `firecrawl-anydoc==0.2.5`（PyPI最新安定版をピン留め） |
 | 冪等性 | 同一キーのファイルが再PUTされた場合、出力Markdownおよびメタデータを上書きする。S3バージョニングは使用しない |
 | 出力ファイル名規則 | 元の拡張子を残した上で `.md` を付与する（例: `report.docx.md`）。同一プレフィックスに異なる拡張子の同名ファイルが存在しても衝突しない |
 | メタデータ付与方式 | 変換済みMarkdownと同一プレフィックスに `.metadata.json` ファイルを配置する |
@@ -158,7 +158,7 @@ Output: s3://<output-bucket>/documents/2026/notes.txt
   "source_key": "documents/2026/report.docx",
   "source_uri": "s3://<input-bucket>/documents/2026/report.docx",
   "converted_at": "2026-08-14T12:34:56Z",
-  "anydoc_version": "0.1.9",
+  "anydoc_version": "0.2.5",
   "file_size_bytes": 1048576,
   "conversion_duration_ms": 42
 }

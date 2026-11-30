@@ -11,7 +11,7 @@
 - **State_Machine**: Step Functions標準タイプのステートマシン。Lambda呼び出し、リトライ制御、エラーハンドリングを行う
 - **Input_Bucket**: 変換対象の原本ファイルを格納するS3バケット
 - **Output_Bucket**: 変換済みMarkdownファイルおよびメタデータを格納するS3バケット
-- **AnyDoc**: firecrawl-anydoc ライブラリ。Rust製のMarkdown変換エンジン（バージョン0.1.9）
+- **AnyDoc**: firecrawl-anydoc ライブラリ。Rust製のMarkdown変換エンジン（バージョン0.2.5）
 - **FilePattern**: ファイル分類の結果を表す列挙型（ANYDOC_CONVERT, TEXT_COPY, SKIP）
 - **Metadata_JSON**: 変換結果のトレーサビリティ情報を格納するサイドカーJSONファイル
 
@@ -80,7 +80,7 @@
 1. THE ConvertDocument_Lambda SHALL メタデータJSONに以下の全フィールドを含める: `source_bucket`, `source_key`, `source_uri`, `converted_at`, `anydoc_version`, `file_size_bytes`, `conversion_duration_ms`
 2. THE ConvertDocument_Lambda SHALL `source_uri` フィールドを `s3://{source_bucket}/{source_key}` 形式で生成する
 3. THE ConvertDocument_Lambda SHALL `converted_at` フィールドを ISO 8601 UTC形式（例: `2026-08-14T12:34:56Z`）で生成する
-4. THE ConvertDocument_Lambda SHALL `anydoc_version` フィールドに `"0.1.9"` を設定する
+4. THE ConvertDocument_Lambda SHALL `anydoc_version` フィールドに ピン留めしている firecrawl-anydoc のバージョン（現在 `"0.2.5"`）を設定する
 5. WHEN メタデータJSONの格納に失敗した場合、THE ConvertDocument_Lambda SHALL Markdownファイル自体は格納済みのため全体を失敗扱いにせず、ログ出力のみ行う
 
 ### 要件7: 出力キー命名規則
