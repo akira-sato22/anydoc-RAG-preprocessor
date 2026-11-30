@@ -49,7 +49,7 @@ pytest
 - **型ヒントを付ける。** 引数・戻り値ともに。
 - **docstring は日本語**で、Args / Returns / Raises を書く。既存の `src/convert_document/app.py` の書き方に揃えてください。
 - **ログは構造化する。** `logger.info("message", extra={"key": value})` の形式。文字列連結でコンテキストを埋め込まない。
-- **依存関係はピン留めする。** `requirements.txt` には `==` でバージョンを固定します（例: `firecrawl-anydoc==0.1.9`）。
+- **依存関係はピン留めする。** `requirements.txt` には `==` でバージョンを固定します（例: `firecrawl-anydoc==0.2.5`）。
 
 ### テストの方針
 
@@ -131,7 +131,7 @@ Match the surrounding code. Concretely:
 - **Use type hints** on parameters and return values.
 - **Docstrings are written in Japanese** with Args / Returns / Raises sections, following the existing style in `src/convert_document/app.py`. Japanese docstrings are the established convention here — please keep it consistent rather than mixing languages within the module.
 - **Log structurally**: `logger.info("message", extra={"key": value})`. Don't build context into the message string.
-- **Pin dependencies** with `==` in `requirements.txt` (e.g. `firecrawl-anydoc==0.1.9`).
+- **Pin dependencies** with `==` in `requirements.txt` (e.g. `firecrawl-anydoc==0.2.5`).
 
 ### Testing approach
 

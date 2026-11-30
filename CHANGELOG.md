@@ -15,6 +15,11 @@ All notable changes to this project are documented here, following [Keep a Chang
 - MIT ライセンス
 
 ### Changed
+- firecrawl-anydoc を 0.1.9 → 0.2.5 に更新（ZIP 系フォーマットの `zip` クレート脆弱性修正、数式の LaTeX 出力、Excel パーサ刷新など）。スキャンページを含む PDF は `NeedsOcrError` で失敗し `HandleUnsupported` に落ちるようになった
+- メタデータの `anydoc_version` を `ANYDOC_VERSION` 定数に集約し、`requirements.txt` のピンとの一致をテストで検証
+- Lambda ベースイメージを `public.ecr.aws/lambda/python:3.12` → `3.14` に更新
+- CI: テスト対象 Python を 3.13 / 3.14 に、各 GitHub Actions を最新メジャー（checkout v7, setup-python v7, setup-buildx-action v4, build-push-action v7）に更新
+- テスト依存の下限を `pytest>=9.0`, `hypothesis>=6.170` に引き上げ
 - `samconfig.toml` の ECR URI からアカウント固有の値を除去し、`<AWS_ACCOUNT_ID>` プレースホルダに戻した
 
 ### Removed

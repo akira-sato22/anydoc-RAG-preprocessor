@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/akira-sato22/anydoc-RAG-preprocessor/actions/workflows/ci.yml/badge.svg)](https://github.com/akira-sato22/anydoc-RAG-preprocessor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/)
 [![IaC: AWS SAM](https://img.shields.io/badge/IaC-AWS%20SAM-FF9900.svg)](https://aws.amazon.com/serverless/sam/)
 
 **S3 にファイルを置くだけで、Office 文書・PDF が Markdown になって出てくる。** RAG のインデクシング前処理をまるごと引き受けるサーバーレスパイプラインです。
@@ -81,7 +81,7 @@ Step Functions（Standard）が Lambda の実行を包み、`States.TaskFailed` 
 - [AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html)
 - [Docker](https://www.docker.com/)（Lambda コンテナイメージのビルドに必要）
 - AWS CLI（認証情報設定済み）
-- Python 3.12+（テストを動かす場合）
+- Python 3.13+（テストを動かす場合）
 
 ### 1. ECR リポジトリを作る
 
@@ -160,7 +160,7 @@ aws s3 ls s3://$OUTPUT_BUCKET/documents/
   "source_key": "documents/document.pdf",
   "source_uri": "s3://anydoc-rag-preprocessor-input/documents/document.pdf",
   "converted_at": "2026-08-15T10:30:00Z",
-  "anydoc_version": "0.1.9",
+  "anydoc_version": "0.2.5",
   "file_size_bytes": 1048576,
   "conversion_duration_ms": 2500
 }
@@ -287,7 +287,7 @@ CI では認証情報不要な [cfn-lint](https://github.com/aws-cloudformation/
 
 - **Lambda の /tmp は 512MB**。極端に大きなファイル（数百 MB 級の PDF など）は失敗します。
 - **タイムアウトは 5 分**。ページ数の多い PDF はここに引っかかる可能性があります。
-- **OCR はしません**。スキャン画像だけの PDF からはテキストが取れません。画像 PDF が主なら、別途 Amazon Textract 等との組み合わせが必要です。
+- **OCR はしません**。スキャン画像を含む PDF は、anydoc 0.2.4 以降はページが黙って欠落するのではなく `NeedsOcrError` で変換失敗となり、`HandleUnsupported`（`status: failed`）に落ちます。画像 PDF が主なら、別途 Amazon Textract 等との組み合わせが必要です（anydoc の `ocr="hosted"` は外部 API へ文書を送信するため、本パイプラインでは使っていません）。
 - **暗号化・破損ファイルは変換に失敗**します。3回リトライした後 `HandleUnsupported` で握られ、CloudWatch Logs に記録されます。
 - **変換品質は anydoc に依存**します。複雑なレイアウトの表や段組みは、期待通りに Markdown 化されないことがあります。
 - **通知はありません**。失敗を検知したい場合は CloudWatch Logs のメトリクスフィルタ + SNS を追加してください。

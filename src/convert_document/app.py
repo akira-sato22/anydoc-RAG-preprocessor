@@ -10,6 +10,11 @@ from typing import Optional
 
 logger = logging.getLogger(__name__)
 
+# requirements.txt でピン留めしている firecrawl-anydoc のバージョン。
+# メタデータの anydoc_version に記録する。ピンを上げる際は同時に更新すること
+# （tests/unit/test_anydoc_version.py で一致を検証している）。
+ANYDOC_VERSION = "0.2.5"
+
 
 class FilePattern(Enum):
     """ファイル分類の結果を表す列挙型."""
@@ -119,7 +124,7 @@ def generate_metadata(
             - source_key: 入力オブジェクトキー
             - source_uri: "s3://{source_bucket}/{source_key}" 形式
             - converted_at: ISO 8601 UTC形式の日時文字列
-            - anydoc_version: "0.1.9"
+            - anydoc_version: ANYDOC_VERSION（例: "0.2.5"）
             - file_size_bytes: 元ファイルサイズ
             - conversion_duration_ms: 変換所要時間
     """
@@ -128,7 +133,7 @@ def generate_metadata(
         "source_key": source_key,
         "source_uri": f"s3://{source_bucket}/{source_key}",
         "converted_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "anydoc_version": "0.1.9",
+        "anydoc_version": ANYDOC_VERSION,
         "file_size_bytes": file_size_bytes,
         "conversion_duration_ms": conversion_duration_ms,
     }
